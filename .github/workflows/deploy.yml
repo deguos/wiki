@@ -20,13 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
+      # Requires repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
