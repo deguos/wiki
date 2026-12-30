@@ -51,7 +51,7 @@ export function WikiLeftSidebar({
 
   const getCanonicalUrl = () => {
     if (typeof window === 'undefined') {
-      return `https://deguos.github.io${getWikiPathForItem(activeItem)}`;
+      return `https://deguos.cc.cd${getWikiPathForItem(activeItem)}`;
     }
     return `${window.location.origin}${getWikiPathForItem(activeItem)}`;
   };

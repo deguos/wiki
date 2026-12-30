@@ -23,7 +23,7 @@ import {
 } from '../data/blogData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { OS_EDITIONS, PERFORMANCE_METRICS, SYSTEM_REQUIREMENTS } from '../data/deguData';
-import { WikiNavItem } from '../data/wikiNavData';
+import { WIKI_HOME_ITEM, WikiNavItem } from '../data/wikiNavData';
 import {
   BENEFITS_I18N,
   CALAMARES_TEXT_I18N,
@@ -99,7 +99,16 @@ export function WikiArticleView({ item, onSelectItem }: WikiArticleViewProps) {
       aria-label="Breadcrumb"
       className="flex flex-wrap items-center gap-2 text-xs text-[var(--wiki-text-muted)]"
     >
-      <span>{ui.wikiBrand}</span>
+      <a
+        href={getWikiPathForItem(WIKI_HOME_ITEM)}
+        onClick={(e) => {
+          e.preventDefault();
+          onSelectItem('home');
+        }}
+        className="hover:text-[var(--wiki-accent)] transition-colors"
+      >
+        {ui.wikiBrand}
+      </a>
       <span aria-hidden="true">/</span>
       <span>{sectionLabel}</span>
       <span aria-hidden="true">/</span>

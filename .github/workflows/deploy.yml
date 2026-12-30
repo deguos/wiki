@@ -27,25 +27,24 @@ jobs:
         with:
           node-version: 22
 
-      # Requires repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build production bundle
         env:
-          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_BASE_PATH: /wiki/
         run: npm run build
 
       - name: Prepare SPA routes for GitHub Pages
         run: |
           touch dist/.nojekyll
-          if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
-          cp dist/index.html dist/404.html
-          for route in wiki wiki/installation wiki/requirements wiki/release-notes wiki/versions/deguos-26.12 wiki/editions/desktop wiki/editions/studio wiki/editions/minimal; do
+          for route in installation requirements release-notes versions/deguos-26.12 editions/desktop editions/studio editions/minimal releases/whats-new; do
             mkdir -p "dist/${route}"
             cp dist/index.html "dist/${route}/index.html"
           done

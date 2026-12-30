@@ -29,7 +29,7 @@ export interface WikiNavSection {
   items: WikiNavItem[];
 }
 
-export const WIKI_SITE_URL = 'https://deguos.github.io';
+export const WIKI_SITE_URL = 'https://deguos.cc.cd/';
 
 export const WIKI_NAV_SECTIONS: WikiNavSection[] = [
   {

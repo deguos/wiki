@@ -9,13 +9,13 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGUAGE_OPTIONS, useLanguage } from '../contexts/LanguageContext';
-import { WIKI_HOME_ITEM, WIKI_SITE_URL, WikiNavItem } from '../data/wikiNavData';
+import { WIKI_SITE_URL, WikiNavItem } from '../data/wikiNavData';
 import {
   WIKI_UI_I18N,
   translateNavItemLabel,
   translateSectionTitle,
 } from '../data/wikiTranslations';
-import { getWikiPathForItem, searchWiki } from '../utils/wikiLogic';
+import { searchWiki } from '../utils/wikiLogic';
 import { DeguLogo } from './DeguLogo';
 
 interface WikiHeaderProps {
@@ -102,11 +102,7 @@ export function WikiHeader({
           </button>
 
           <a
-            href={getWikiPathForItem(WIKI_HOME_ITEM)}
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectItem('home');
-            }}
+            href={WIKI_SITE_URL}
             className="flex items-center gap-2 sm:gap-2.5 rounded-md text-base sm:text-lg font-semibold tracking-tight text-[var(--wiki-text)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <DeguLogo className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" />
