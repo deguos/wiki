@@ -1,0 +1,8 @@
+{
+  "name": "deguOS wiki",
+  "description": "DeguOS Wiki",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

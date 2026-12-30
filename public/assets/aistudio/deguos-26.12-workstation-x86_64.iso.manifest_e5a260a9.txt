@@ -1,0 +1,15 @@
+DeguOS 26.12 Verified Release Manifest
+==============================================
+Edition:        DeguOS Workstation
+Target:         x86_64 · Intel & AMD 64-bit
+ISO Filename:   deguos-26.12-workstation-x86_64.iso
+Image Size:     1.84 GB
+Mirror:         Global CDN (Anycast Edge (Auto))
+Download URL:   https://global.cdn.deguos.org/releases/26.12/deguos-26.12-workstation-x86_64.iso
+SHA-256:        f4a8d91c7b3e025a64d19c8e2b7a05f31d6c4e8a9b2f017c3d5e6a8b9c0d1e2f
+
+Verify integrity after download:
+  sha256sum deguos-26.12-workstation-x86_64.iso
+
+Post-install Marketplace bundle command:
+  degu install kestrel-code lumen-browser
